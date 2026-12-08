@@ -13,10 +13,10 @@ import './globals.css';
 import PwaRegister from '@/components/PwaRegister';
 
 export const metadata: Metadata = {
-  title: 'LensView',
+  title: 'Lensel',
   description: 'Guided selling tool สำหรับร้านแว่นตา',
-  applicationName: 'LensView',
-  appleWebApp: { capable: true, title: 'LensView', statusBarStyle: 'default' },
+  applicationName: 'Lensel',
+  appleWebApp: { capable: true, title: 'Lensel', statusBarStyle: 'default' },
   icons: { icon: '/icons/icon-192.png', apple: '/icons/apple-touch-icon.png' },
 };
 export const viewport: Viewport = { width: 'device-width', initialScale: 1, themeColor: '#047857' };

@@ -4,7 +4,7 @@ const icon = (d: string) => `<svg class="i" viewBox="0 0 24 24" aria-hidden="tru
 
 export const markup = `
 <header class="top">
-  <div class="brand"><i aria-hidden="true"></i>LensView</div>
+  <div class="brand"><i aria-hidden="true"></i>Lensel</div>
   <nav id="nav" aria-label="ขั้นตอนการนำเสนอ"></nav>
   <div class="tools">
     <button class="ico" id="restart" title="เริ่มลูกค้าใหม่" aria-label="เริ่มลูกค้าใหม่">${icon('<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>')}</button>

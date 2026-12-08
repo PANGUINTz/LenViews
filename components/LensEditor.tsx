@@ -55,7 +55,7 @@ export default function LensEditor({ initial }: { initial: Lens[] }) {
   return (
     <div className="adm">
       <header className="glass">
-        <div className="brand">LensView</div>
+        <div className="brand">Lensel</div>
         <h1 className="adm-title">จัดการข้อมูลเลนส์</h1>
         <div className="row" style={{ marginLeft: 'auto' }}>
           <a className="btn" href="/">กลับหน้านำเสนอ</a>
