@@ -1,0 +1,160 @@
+[
+  {
+    "id": "sv150",
+    "name": "Clear 1.50",
+    "brand": "Mock Optic",
+    "cat": "ชั้นเดียว (Single Vision)",
+    "type": "sv",
+    "design": "Spheric",
+    "idx": 1.5,
+    "coat": "Hard coat",
+    "uv": "UV400",
+    "blue": false,
+    "photo": false,
+    "scratch": 2,
+    "ar": 1,
+    "price": 1900,
+    "war": "6 เดือน",
+    "pros": [
+      "ราคาประหยัด",
+      "เหมาะค่าสายตาน้อย"
+    ],
+    "cons": [
+      "สะท้อนแสงมากกว่าเลนส์มี AR",
+      "หนากว่าเมื่อค่าสายตาสูง"
+    ],
+    "use": "ใช้งานทั่วไป มองระยะเดียว"
+  },
+  {
+    "id": "sv160",
+    "name": "Clarity 1.60 AR",
+    "brand": "Mock Optic",
+    "cat": "ชั้นเดียว (Single Vision)",
+    "type": "sv",
+    "design": "Aspheric",
+    "idx": 1.6,
+    "coat": "Premium AR + Hard coat",
+    "uv": "UV400",
+    "blue": true,
+    "photo": false,
+    "scratch": 4,
+    "ar": 4,
+    "price": 4500,
+    "war": "1 ปี",
+    "pros": [
+      "ลดแสงสะท้อนบนผิวเลนส์",
+      "บางลงกว่า 1.50",
+      "มีตัวกรองแสงสีฟ้าบางส่วน"
+    ],
+    "cons": [
+      "ไม่ช่วยมองใกล้หากต้องใช้ค่า ADD",
+      "ตัวกรองแสงฟ้าไม่ใช่การรักษาอาการตาล้า"
+    ],
+    "use": "คอมพิวเตอร์ ขับรถกลางคืน"
+  },
+  {
+    "id": "sv167p",
+    "name": "Shift 1.67 Photo",
+    "brand": "Mock Vision",
+    "cat": "ชั้นเดียว ปรับแสง",
+    "type": "sv",
+    "design": "Aspheric",
+    "idx": 1.67,
+    "coat": "AR + Hard coat",
+    "uv": "UV400",
+    "blue": false,
+    "photo": true,
+    "scratch": 4,
+    "ar": 3,
+    "price": 7900,
+    "war": "1 ปี",
+    "pros": [
+      "เข้มขึ้นเองเมื่อโดน UV",
+      "บางสำหรับค่าสายตาสูง"
+    ],
+    "cons": [
+      "เปลี่ยนสีช้าลงในที่เย็นและในรถ (กระจกกัน UV)",
+      "ไม่ช่วยมองใกล้"
+    ],
+    "use": "กลางแจ้ง เข้าออกอาคารบ่อย"
+  },
+  {
+    "id": "off160",
+    "name": "Desk 1.60",
+    "brand": "Mock Vision",
+    "cat": "ทำงานระยะกลาง-ใกล้ (Office)",
+    "type": "off",
+    "design": "Degressive",
+    "idx": 1.6,
+    "coat": "AR + Hard coat",
+    "uv": "UV400",
+    "blue": true,
+    "photo": false,
+    "scratch": 3,
+    "ar": 4,
+    "price": 6900,
+    "war": "1 ปี",
+    "pros": [
+      "ช่องมองระยะกลาง-ใกล้กว้าง",
+      "สบายสำหรับนั่งโต๊ะนาน"
+    ],
+    "cons": [
+      "มองไกลไม่ชัด ห้ามใช้ขับรถ",
+      "ต้องมีแว่นอีกอันสำหรับมองไกล"
+    ],
+    "use": "คอมพิวเตอร์ เอกสาร ระยะโต๊ะทำงาน"
+  },
+  {
+    "id": "pal160",
+    "name": "Flow 1.60 Progressive",
+    "brand": "Mock Optic",
+    "cat": "โปรเกรสซีฟ (Progressive)",
+    "type": "pal",
+    "design": "Standard corridor",
+    "idx": 1.6,
+    "coat": "AR + Hard coat",
+    "uv": "UV400",
+    "blue": false,
+    "photo": false,
+    "scratch": 3,
+    "ar": 3,
+    "price": 9500,
+    "war": "1 ปี + ปรับตัว 30 วัน",
+    "pros": [
+      "มองได้ทุกระยะในแว่นเดียว",
+      "ไม่มีเส้นแบ่งเลนส์"
+    ],
+    "cons": [
+      "ขอบล่างด้านข้างพร่าและบิดเบี้ยว",
+      "ต้องใช้เวลาปรับตัว"
+    ],
+    "use": "ใช้งานทั้งวัน ผู้ที่มีค่า ADD"
+  },
+  {
+    "id": "pal167",
+    "name": "Flow 1.67 Wide",
+    "brand": "Mock Optic",
+    "cat": "โปรเกรสซีฟ พรีเมียม",
+    "type": "pal",
+    "premium": true,
+    "design": "Wide corridor (freeform)",
+    "idx": 1.67,
+    "coat": "Premium AR + Hard coat",
+    "uv": "UV400",
+    "blue": false,
+    "photo": false,
+    "scratch": 4,
+    "ar": 5,
+    "price": 16500,
+    "war": "2 ปี + ปรับตัว 60 วัน",
+    "pros": [
+      "ช่องมองกว้างกว่า บิดเบี้ยวด้านข้างน้อยกว่า",
+      "บางสำหรับค่าสายตาสูง"
+    ],
+    "cons": [
+      "ราคาสูง",
+      "ยังมีบริเวณพร่าด้านข้าง (ทุกโปรเกรสซีฟมี)"
+    ],
+    "use": "ผู้ที่มีค่า ADD และขับรถหรือเคลื่อนไหวมาก"
+  }
+]
