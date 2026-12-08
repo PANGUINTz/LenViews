@@ -45,6 +45,35 @@ export const markup = `
   </div>
 </section>
 
+<section id="sim">
+  <div class="sim">
+    <div>
+      <div class="stage" id="stage">
+        <canvas id="cv"></canvas>
+        <div class="lab" id="labL"></div>
+        <div class="lab" id="labR"></div>
+        <svg class="frame" id="frame" preserveAspectRatio="none"></svg>
+        <div class="disc">ภาพสาธิตหลักการเท่านั้น ไม่ใช่ภาพการมองเห็นจริงและไม่ใช่การตรวจสายตา</div>
+      </div>
+      <div class="chips scen" id="scen"></div>
+      <p class="note">ลากเพื่อหันศีรษะ · บีบสองนิ้วเพื่อซูม · ในกรอบคือภาพผ่านเลนส์ นอกกรอบคือสายตาที่ไม่ได้แก้ไข</p>
+    </div>
+    <div class="panel">
+      <div class="card">
+        <h3>สลับให้ลูกค้าเห็นความต่าง</h3>
+        <div class="seg" id="mode"><span class="pill"></span><button data-m="off">ถอดแว่น</button><button data-m="a" class="on">เลนส์ A</button><button data-m="b">เลนส์ B</button></div>
+        <label class="fld"><span>เลนส์ A</span><select id="lensA"></select></label>
+        <label class="fld"><span>เลนส์ B</span><select id="lensB"></select></label>
+      </div>
+      <details class="card more">
+        <summary>ปรับการจำลองละเอียด</summary>
+        <label class="sw">เปิดเอฟเฟกต์จำลอง <input type="checkbox" id="fx" checked></label>
+        <div id="sliders"></div>
+        <button class="btn sm" id="simReset">รีเซ็ตค่า</button>
+      </details>
+    </div>
+  </div>
+</section>
 
 <section id="sum">
   <h1>สรุปเลนส์ที่ลูกค้าเลือก</h1>
@@ -65,33 +94,3 @@ export const markup = `
   <button class="btn p" id="next">ถัดไป</button>
 </div>
 `;
-// <section id="sim">
-//   <div class="sim">
-//     <div>
-//       <div class="stage" id="stage">
-//         <canvas id="cv"></canvas>
-//         <div class="lab" id="labL"></div>
-//         <div class="lab" id="labR"></div>
-//         <svg class="frame" id="frame" preserveAspectRatio="none"></svg>
-//         <div class="disc">ภาพสาธิตหลักการเท่านั้น ไม่ใช่ภาพการมองเห็นจริงและไม่ใช่การตรวจสายตา</div>
-//       </div>
-//       <div class="chips scen" id="scen"></div>
-//       <p class="note">ลากเพื่อหันศีรษะ · บีบสองนิ้วเพื่อซูม · ในกรอบคือภาพผ่านเลนส์ นอกกรอบคือสายตาที่ไม่ได้แก้ไข</p>
-//     </div>
-//     <div class="panel">
-//       <div class="card">
-//         <h3>สลับให้ลูกค้าเห็นความต่าง</h3>
-//         <div class="seg" id="mode"><span class="pill"></span><button data-m="off">ถอดแว่น</button><button data-m="a" class="on">เลนส์ A</button><button data-m="b">เลนส์ B</button></div>
-//         <label class="fld"><span>เลนส์ A</span><select id="lensA"></select></label>
-//         <label class="fld"><span>เลนส์ B</span><select id="lensB"></select></label>
-//       </div>
-//       <details class="card more">
-//         <summary>ปรับการจำลองละเอียด</summary>
-//         <label class="sw">เปิดเอฟเฟกต์จำลอง <input type="checkbox" id="fx" checked></label>
-//         <div id="sliders"></div>
-//         <button class="btn sm" id="simReset">รีเซ็ตค่า</button>
-//       </details>
-//     </div>
-//   </div>
-// </section>
-
