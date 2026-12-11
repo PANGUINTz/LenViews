@@ -23,6 +23,8 @@ export interface Lens {
   pros: string[];
   cons: string[];
   use: string;          // เหมาะกับ
+  stockSph?: number;    // ช่วงเลนส์สต็อก: |SPH| สูงสุด (0 = ไม่มีสต็อก ต้องสั่งผลิต Lab)
+  stockCyl?: number;    // ช่วงเลนส์สต็อก: |CYL| สูงสุด
 }
 
 const FILE = path.join(process.cwd(), 'data', 'lenses.json');
@@ -52,6 +54,7 @@ export function validateLenses(input: unknown): string[] {
     if (!(l.idx >= 1.4 && l.idx <= 1.9)) errs.push(`${at}: Index ควรอยู่ระหว่าง 1.40–1.90`);
     if (!(l.price >= 0)) errs.push(`${at}: ราคาต้องไม่ติดลบ`);
     for (const k of ['scratch', 'ar']) if (!(Number.isInteger(l[k]) && l[k] >= 1 && l[k] <= 5)) errs.push(`${at}: ${k} ต้องเป็น 1–5`);
+    for (const k of ['stockSph', 'stockCyl']) if (l[k] != null && !(l[k] >= 0 && l[k] <= 30)) errs.push(`${at}: ${k} ต้องเป็น 0–30`);
     for (const k of ['pros', 'cons']) if (!Array.isArray(l[k])) errs.push(`${at}: ${k} ต้องเป็นรายการ`);
   });
   return errs;

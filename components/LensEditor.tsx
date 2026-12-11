@@ -119,6 +119,8 @@ export default function LensEditor({ initial }: { initial: Lens[] }) {
                 <F label="UV"><input value={cur.uv} onChange={(e) => set('uv', e.target.value)} /></F>
                 <F label={`ทนรอยขีดข่วน: ${cur.scratch}/5`}><input type="range" min={1} max={5} value={cur.scratch} onChange={(e) => set('scratch', num(e.target.value))} /></F>
                 <F label={`ลดแสงสะท้อน (AR): ${cur.ar}/5`} hint="มีผลกับแสงฟุ้งในฉากกลางคืน"><input type="range" min={1} max={5} value={cur.ar} onChange={(e) => set('ar', num(e.target.value))} /></F>
+                <F label="สต็อก: SPH สูงสุด (±)" hint="0 = ไม่มีสต็อก ต้องสั่งผลิต Lab"><input type="number" step={0.25} min={0} max={30} value={cur.stockSph ?? ''} placeholder={cur.type === 'sv' ? '6.00' : '0'} onChange={(e) => set('stockSph', e.target.value === '' ? undefined : num(e.target.value))} /></F>
+                <F label="สต็อก: CYL สูงสุด" hint="เกินค่านี้ต้องสั่งผลิต Lab"><input type="number" step={0.25} min={0} max={10} value={cur.stockCyl ?? ''} placeholder={cur.type === 'sv' ? '2.00' : '0'} onChange={(e) => set('stockCyl', e.target.value === '' ? undefined : num(e.target.value))} /></F>
               </div>
               <div className="chips" style={{ marginTop: 8 }}>
                 <Toggle on={cur.blue} onClick={() => set('blue', !cur.blue)}>กรองแสงสีฟ้า</Toggle>

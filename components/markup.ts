@@ -88,6 +88,7 @@ export const markup = `
   <div id="docBody"></div>
 </section>
 </main>
+<dialog class="pv" id="pv" aria-labelledby="pvTitle"></dialog>
 <div class="foot" id="foot">
   <button class="btn" id="back">${icon('<path d="M15 18l-6-6 6-6"/>')}ย้อนกลับ</button>
   <div class="prog" aria-hidden="true"><b id="progb"></b></div>
