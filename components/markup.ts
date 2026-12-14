@@ -1,4 +1,4 @@
-// Static markup for the presentation. Edit copy here; behaviour lives in lib/engine.js.
+// Static markup for the presentation. Edit copy here; behaviour lives in lib/engine/ (start at index.js).
 // Flow (4 steps): ลูกค้า → แนะนำ+เปรียบเทียบ → ลองสวม → สรุป
 const icon = (d: string) => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
 

@@ -123,8 +123,8 @@ export default function LensEditor({ initial }: { initial: Lens[] }) {
                 <F label="สต็อก: CYL สูงสุด" hint="เกินค่านี้ต้องสั่งผลิต Lab"><input type="number" step={0.25} min={0} max={10} value={cur.stockCyl ?? ''} placeholder={cur.type === 'sv' ? '2.00' : '0'} onChange={(e) => set('stockCyl', e.target.value === '' ? undefined : num(e.target.value))} /></F>
               </div>
               <div className="chips" style={{ marginTop: 8 }}>
-                <Toggle on={cur.blue} onClick={() => set('blue', !cur.blue)}>กรองแสงสีฟ้า</Toggle>
-                <Toggle on={cur.photo} onClick={() => set('photo', !cur.photo)}>ปรับแสง (Photochromic)</Toggle>
+                <Toggle on={cur.blue} onClick={() => set('blue', !cur.blue)}>บลู (กรองแสงสีฟ้า)</Toggle>
+                <Toggle on={cur.photo} onClick={() => set('photo', !cur.photo)}>ออโต้ (Photochromic)</Toggle>
                 {cur.type === 'pal' && <Toggle on={!!cur.premium} onClick={() => set('premium', !cur.premium)}>โปรเกรสซีฟพรีเมียม (โซนพร่าน้อย)</Toggle>}
               </div>
 

@@ -54,10 +54,18 @@ npm run dev
 | `app/admin/page.tsx`, `components/LensEditor.tsx` | หน้าจัดการข้อมูลเลนส์ |
 | `app/page.tsx`, `components/LensViewApp.tsx` | หน้านำเสนอ |
 | `components/markup.ts` | HTML ของหน้านำเสนอ (ข้อความต่าง ๆ) |
-| `lib/engine.js` | ตรรกะคำแนะนำ, การเปรียบเทียบ, ตัวจำลอง 3D (Three.js + shader), animation (GSAP) |
+| `lib/engine/index.js` | จุดเริ่มต้นของหน้านำเสนอ: ผูกทุกส่วนเข้าด้วยกัน |
+| `lib/engine/config.js` | **ข้อความและเกณฑ์ที่ร้านปรับได้**: คำถาม, งบ, ช่วงสต๊อก, ชื่อขั้นตอน |
+| `lib/engine/scoring.js` | วิธีให้คะแนน (เต็ม 100) และเลือก 3 อันดับ (ไม่แตะ DOM) |
+| `lib/engine/rx.js` | ช่องกรอกค่าสายตา + สถานะสต๊อก/สั่งผลิต Lab |
+| `lib/engine/views/` | หน้าจอแต่ละขั้น: `needs` ลูกค้า, `recommend` 3 ตัวเลือก, `compare` ตาราง, `summary` สรุป |
+| `lib/engine/preview/` | หน้าต่างภาพตัวอย่างการมองเห็น (`presets.js` = รุ่นเลนส์ที่เทียบ, `scene.js` = ภาพวิว) |
+| `lib/engine/router.js` | การเปลี่ยนหน้าและปุ่มย้อนกลับ/ถัดไป |
+| `lib/engine/sim/` | โหมดจำลอง 3 มิติ (Three.js + shader) — ปิดอยู่ เปิดได้โดยเพิ่ม `sim` ใน `STEPS` |
+| `lib/engine/dom.js` | ตัวช่วย DOM, animation (GSAP), ไอคอน |
 | `app/globals.css` | ธีม "daylight showroom" (สว่าง, สีแบบ OKLCH, ตัวอักษรฐาน 18px) และสไตล์ทั้งหมด |
 | `app/manifest.ts`, `public/icons/` | PWA manifest และไอคอนแอป |
 | `public/sw.js`, `components/PwaRegister.tsx` | Service worker (ออฟไลน์) และป้ายสถานะออฟไลน์ |
 
 หน้านำเสนอยังเป็นโค้ดจาก prototype (vanilla JS) ห่อด้วย React component ส่วนหน้า `/admin` เป็น React เต็มรูปแบบ
-ขั้นต่อไปที่แนะนำ: แยก `lib/engine.js` ออกเป็น React components ทีละส่วน (เริ่มจาก Recommendation และ Comparison) และแยกน้ำหนักเกณฑ์การให้คะแนนออกมาเป็นไฟล์ตั้งค่า
+ขั้นต่อไปที่แนะนำ: ย้ายไฟล์ใน `lib/engine/views/` เป็น React components ทีละหน้า (logic ใน `scoring.js` และ `rx.js` ใช้ต่อได้เลย)
