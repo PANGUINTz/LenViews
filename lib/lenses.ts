@@ -23,14 +23,28 @@ export interface Lens {
   pros: string[];
   cons: string[];
   use: string;          // เหมาะกับ
-  stockSph?: number;    // ช่วงเลนส์สต็อก: |SPH| สูงสุด (0 = ไม่มีสต็อก ต้องสั่งผลิต Lab)
-  stockCyl?: number;    // ช่วงเลนส์สต็อก: |CYL| สูงสุด
+  // ช่วงเลนส์สต็อก แยกฝั่งลบ/บวก เก็บเป็นตัวเลขไม่มีเครื่องหมาย (6 = ถึง −6.00 หรือ +6.00)
+  // 0 = ไม่มีสต็อกฝั่งนั้น ต้องสั่งผลิต Lab · ไม่ใส่ = ใช้ค่าเริ่มต้นตามประเภทเลนส์
+  stockSphMinus?: number; // SPH ลบ (สายตาสั้น)
+  stockSphPlus?: number;  // SPH บวก (สายตายาว)
+  stockCylMinus?: number; // CYL ลบ
+  stockCylPlus?: number;  // CYL บวก
+}
+
+export const STOCK_KEYS = ['stockSphMinus', 'stockSphPlus', 'stockCylMinus', 'stockCylPlus'] as const;
+
+/** ข้อมูลรุ่นเก่ามี stockSph/stockCyl ค่าเดียวใช้ทั้งสองฝั่ง: แปลงเป็นแบบแยกลบ/บวก */
+function migrate(l: any): Lens {
+  const { stockSph, stockCyl, ...rest } = l;
+  if (stockSph != null) { rest.stockSphMinus ??= stockSph; rest.stockSphPlus ??= stockSph; }
+  if (stockCyl != null) { rest.stockCylMinus ??= stockCyl; rest.stockCylPlus ??= stockCyl; }
+  return rest;
 }
 
 const FILE = path.join(process.cwd(), 'data', 'lenses.json');
 
 export async function readLenses(): Promise<Lens[]> {
-  return JSON.parse(await fs.readFile(FILE, 'utf8'));
+  return JSON.parse(await fs.readFile(FILE, 'utf8')).map(migrate);
 }
 
 export async function writeLenses(lenses: Lens[]) {
@@ -54,7 +68,7 @@ export function validateLenses(input: unknown): string[] {
     if (!(l.idx >= 1.4 && l.idx <= 1.9)) errs.push(`${at}: Index ควรอยู่ระหว่าง 1.40–1.90`);
     if (!(l.price >= 0)) errs.push(`${at}: ราคาต้องไม่ติดลบ`);
     for (const k of ['scratch', 'ar']) if (!(Number.isInteger(l[k]) && l[k] >= 1 && l[k] <= 5)) errs.push(`${at}: ${k} ต้องเป็น 1–5`);
-    for (const k of ['stockSph', 'stockCyl']) if (l[k] != null && !(l[k] >= 0 && l[k] <= 30)) errs.push(`${at}: ${k} ต้องเป็น 0–30`);
+    for (const k of STOCK_KEYS) if (l[k] != null && !(l[k] >= 0 && l[k] <= 30)) errs.push(`${at}: ช่วงสต็อก ${k} ต้องเป็น 0–30`);
     for (const k of ['pros', 'cons']) if (!Array.isArray(l[k])) errs.push(`${at}: ${k} ต้องเป็นรายการ`);
   });
   return errs;

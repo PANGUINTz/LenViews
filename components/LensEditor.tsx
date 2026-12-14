@@ -1,8 +1,14 @@
 'use client';
-import { useMemo, useState } from 'react';
+import { Fragment, useMemo, useState } from 'react';
 import type { Lens, LensType } from '@/lib/lenses';
 
 const TYPES: [LensType, string][] = [['sv', 'ชั้นเดียว (Single Vision)'], ['off', 'Office / Degressive'], ['pal', 'โปรเกรสซีฟ (Progressive)']];
+type StockKey = 'stockSphMinus' | 'stockSphPlus' | 'stockCylMinus' | 'stockCylPlus';
+/** ตารางช่วงสต็อก: แถว ลบ/บวก × คอลัมน์ SPH/CYL [ชื่อแถว, เครื่องหมาย, ฟิลด์ SPH, ฟิลด์ CYL] */
+const STOCK_ROWS: [string, string, StockKey, StockKey][] = [
+  ['ลบ', '−', 'stockSphMinus', 'stockCylMinus'],
+  ['บวก', '+', 'stockSphPlus', 'stockCylPlus'],
+];
 const fmt = (n: number) => '฿' + (n || 0).toLocaleString('th-TH');
 
 const blank = (n: number): Lens => ({
@@ -119,13 +125,28 @@ export default function LensEditor({ initial }: { initial: Lens[] }) {
                 <F label="UV"><input value={cur.uv} onChange={(e) => set('uv', e.target.value)} /></F>
                 <F label={`ทนรอยขีดข่วน: ${cur.scratch}/5`}><input type="range" min={1} max={5} value={cur.scratch} onChange={(e) => set('scratch', num(e.target.value))} /></F>
                 <F label={`ลดแสงสะท้อน (AR): ${cur.ar}/5`} hint="มีผลกับแสงฟุ้งในฉากกลางคืน"><input type="range" min={1} max={5} value={cur.ar} onChange={(e) => set('ar', num(e.target.value))} /></F>
-                <F label="สต็อก: SPH สูงสุด (±)" hint="0 = ไม่มีสต็อก ต้องสั่งผลิต Lab"><input type="number" step={0.25} min={0} max={30} value={cur.stockSph ?? ''} placeholder={cur.type === 'sv' ? '6.00' : '0'} onChange={(e) => set('stockSph', e.target.value === '' ? undefined : num(e.target.value))} /></F>
-                <F label="สต็อก: CYL สูงสุด" hint="เกินค่านี้ต้องสั่งผลิต Lab"><input type="number" step={0.25} min={0} max={10} value={cur.stockCyl ?? ''} placeholder={cur.type === 'sv' ? '2.00' : '0'} onChange={(e) => set('stockCyl', e.target.value === '' ? undefined : num(e.target.value))} /></F>
               </div>
               <div className="chips" style={{ marginTop: 8 }}>
                 <Toggle on={cur.blue} onClick={() => set('blue', !cur.blue)}>บลู (กรองแสงสีฟ้า)</Toggle>
                 <Toggle on={cur.photo} onClick={() => set('photo', !cur.photo)}>ออโต้ (Photochromic)</Toggle>
                 {cur.type === 'pal' && <Toggle on={!!cur.premium} onClick={() => set('premium', !cur.premium)}>โปรเกรสซีฟพรีเมียม (โซนพร่าน้อย)</Toggle>}
+              </div>
+              <h3>ช่วงเลนส์สต็อก</h3>
+              <p className="note">ใส่ตัวเลขสูงสุดที่มีสต็อกแยกฝั่งลบและบวก · 0 = ไม่มีสต็อกฝั่งนั้น (ต้องสั่งผลิต Lab) · เว้นว่าง = ใช้ค่าเริ่มต้น</p>
+              <div className="adm-stock">
+                <span /><b>SPH</b><b>CYL</b>
+                {STOCK_ROWS.map(([row, sign, sphKey, cylKey]) => (
+                  <Fragment key={row}>
+                    <span className="adm-stock-row">{row}</span>
+                    {([[sphKey, '6.00'], [cylKey, '2.00']] as const).map(([k, def]) => (
+                      <div className="adm-signed" key={k}><span>{sign}</span>
+                        <input type="number" step={0.25} min={0} max={30} aria-label={`${k === sphKey ? 'SPH' : 'CYL'} ${row}`}
+                          value={cur[k] ?? ''} placeholder={cur.type === 'sv' ? def : '0'}
+                          onChange={(e) => set(k, e.target.value === '' ? undefined : Math.abs(num(e.target.value)))} />
+                      </div>
+                    ))}
+                  </Fragment>
+                ))}
               </div>
 
               <h3>ข้อความสำหรับนำเสนอ</h3>

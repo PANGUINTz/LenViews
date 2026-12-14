@@ -225,8 +225,8 @@ input[type=range]{width:100%;height:44px;accent-color:var(--pri)}
 .adm-form h3{margin:22px 0 10px;font-size:16px;color:var(--acc)}
 .adm-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px}
 .adm-f{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:500}.adm-f.wide{grid-column:1/-1}
-.adm-f input:not([type=range]),.adm-f textarea{min-height:46px;border-radius:12px;border:1px solid var(--line-strong);background:var(--surface);padding:10px 12px;font-size:16px;font-weight:400;resize:vertical}
-.adm-f input:focus,.adm-f textarea:focus,.adm-f select:focus{outline:2px solid var(--acc);outline-offset:1px}
+.adm-f input:not([type=range]),.adm-f textarea,.adm-stock input{min-height:46px;border-radius:12px;border:1px solid var(--line-strong);background:var(--surface);padding:10px 12px;font-size:16px;font-weight:400;resize:vertical}
+.adm-f input:focus,.adm-f textarea:focus,.adm-f select:focus,.adm-stock input:focus{outline:2px solid var(--acc);outline-offset:1px}
 .adm-del{color:var(--warn)}
 
 /* ---------- PWA ---------- */
@@ -235,7 +235,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--pri)}
 
 /* ---------- ภาพตัวอย่างการมองเห็น (โปรเกรสซีฟ) + Lab vs สต๊อก ---------- */
 .btn.view{flex:1 1 100%;color:var(--pri-ink);border-color:var(--pri);background:var(--pri-soft)}
-.linkbtn{display:block;margin-top:4px;padding:0;border:0;background:none;font-size:var(--t-xs);font-weight:600;color:var(--pri-ink);text-decoration:underline;text-underline-offset:3px}
+.linkbtn{display:block;margin-top:4px;padding:0;border:0;background:none;font-size:var(--t-xs);font-weight:600;color:var(--pri-ink);text-decoration:underline;text-underline-offset:3px;text-align:left;text-wrap: nowrap;}
 .pv-cta{display:flex;align-items:center;gap:var(--s4);width:100%;margin-top:var(--s5);padding:var(--s4);border:1.5px solid var(--pri);border-radius:var(--r);background:var(--pri-soft);color:var(--ink);text-align:left;transition:transform .15s var(--ease)}
 .pv-cta:active{transform:scale(.99)}.pv-cta>span:nth-child(2){flex:1;display:grid}.pv-cta small{font-size:var(--t-xs);color:var(--mute)}
 .pv-thumb{display:grid;place-items:center;width:48px;height:48px;border-radius:12px;background:var(--pri);color:var(--onpri)}
@@ -270,3 +270,6 @@ dialog.pv[open]{animation:pvIn .35s var(--ease)}@keyframes pvIn{from{opacity:0;t
 .pv-head+.pv-lab{margin-top:0;padding-top:var(--s2);border-top:0}
 .pv-stage.blue::after{content:"";position:absolute;inset:0;background:oklch(0.9 0.09 85 / .22);mix-blend-mode:multiply;pointer-events:none}
 .pv-pick .chip small{font-weight:500;opacity:.75}
+.adm-signed{display:flex;align-items:center;gap:8px}.adm-signed>span{flex:none;width:20px;text-align:center;font-weight:700;font-size:20px}.adm-signed input{flex:1}
+.adm-stock{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);gap:10px 14px;align-items:center;max-width:560px;margin-top:var(--s3)}.adm-stock input{width:100%;min-width:0}
+.adm-stock>b{font-size:var(--t-s);padding-left:28px}.adm-stock-row{font-weight:600;font-size:var(--t-s);color:var(--mute);padding-right:4px}
