@@ -1,7 +1,7 @@
 import { promises as fs } from 'fs';
 import path from 'path';
 
-export type LensType = 'sv' | 'off' | 'pal';
+export type LensType = 'sv' | 'off' | 'pal' | 'bi';
 
 export interface Lens {
   id: string;
@@ -64,7 +64,7 @@ export function validateLenses(input: unknown): string[] {
     if (ids.has(l.id)) errs.push(`${at}: รหัส "${l.id}" ซ้ำ`);
     ids.add(l.id);
     if (!String(l.name || '').trim()) errs.push(`${at}: ต้องมีชื่อเลนส์`);
-    if (!['sv', 'off', 'pal'].includes(l.type)) errs.push(`${at}: ประเภทไม่ถูกต้อง`);
+    if (!['sv', 'off', 'pal', 'bi'].includes(l.type)) errs.push(`${at}: ประเภทไม่ถูกต้อง`);
     if (!(l.idx >= 1.4 && l.idx <= 1.9)) errs.push(`${at}: Index ควรอยู่ระหว่าง 1.40–1.90`);
     if (!(l.price >= 0)) errs.push(`${at}: ราคาต้องไม่ติดลบ`);
     for (const k of ['scratch', 'ar']) if (!(Number.isInteger(l[k]) && l[k] >= 1 && l[k] <= 5)) errs.push(`${at}: ${k} ต้องเป็น 1–5`);

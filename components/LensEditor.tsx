@@ -2,7 +2,7 @@
 import { Fragment, useMemo, useState } from 'react';
 import type { Lens, LensType } from '@/lib/lenses';
 
-const TYPES: [LensType, string][] = [['sv', 'ชั้นเดียว (Single Vision)'], ['off', 'Office / Degressive'], ['pal', 'โปรเกรสซีฟ (Progressive)']];
+const TYPES: [LensType, string][] = [['sv', 'ชั้นเดียว (Single Vision)'], ['off', 'Office / Degressive'], ['pal', 'โปรเกรสซีฟ (Progressive)'], ['bi', 'สองชั้น (Bifocal)']];
 type StockKey = 'stockSphMinus' | 'stockSphPlus' | 'stockCylMinus' | 'stockCylPlus';
 /** ตารางช่วงสต็อก: แถว ลบ/บวก × คอลัมน์ SPH/CYL [ชื่อแถว, เครื่องหมาย, ฟิลด์ SPH, ฟิลด์ CYL] */
 const STOCK_ROWS: [string, string, StockKey, StockKey][] = [
