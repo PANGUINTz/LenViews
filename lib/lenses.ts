@@ -1,5 +1,4 @@
-import { promises as fs } from 'fs';
-import path from 'path';
+import { readStore, writeStore } from './store';
 
 export type LensType = 'sv' | 'off' | 'pal' | 'bi';
 
@@ -55,14 +54,7 @@ function migrate(l: any): Lens {
   return rest;
 }
 
-const FILE = path.join(process.cwd(), 'data', 'lenses.json');
-const BRAND_FILE = path.join(process.cwd(), 'data', 'brands.json');
-
-const writeJson = (file: string, data: unknown) => fs.writeFile(file, JSON.stringify(data, null, 2) + '\n', 'utf8');
-
-export async function readBrands(): Promise<Brand[]> {
-  return JSON.parse(await fs.readFile(BRAND_FILE, 'utf8'));
-}
+export const readBrands = () => readStore<Brand[]>('brands');
 
 /** เปลี่ยนชื่อและค่าของฟิลด์ โดยคงลำดับฟิลด์เดิมในไฟล์ */
 const swapKey = (o: object, from: string, to: string, fn: (v: any) => unknown) =>
@@ -70,7 +62,7 @@ const swapKey = (o: object, from: string, to: string, fn: (v: any) => unknown) =
 
 /** อ่านเลนส์พร้อมแทน brandId ด้วยชื่อแบรนด์ (ถ้าไม่พบ id ใน brands.json จะแสดง id แทน) */
 export async function readLenses(): Promise<Lens[]> {
-  const [lenses, brands] = await Promise.all([fs.readFile(FILE, 'utf8').then(JSON.parse), readBrands()]);
+  const [lenses, brands] = await Promise.all([readStore<any[]>('lenses'), readBrands()]);
   const names = new Map(brands.map((b) => [b.id, b.name]));
   return lenses.map((l: any) => migrate(swapKey(l, 'brandId', 'brand', (id) => (id ? names.get(id) ?? id : ''))));
 }
@@ -94,8 +86,8 @@ export async function writeLenses(lenses: Lens[]) {
     return brand.id;
   };
   const rows = lenses.map((l) => swapKey(l, 'brand', 'brandId', toId));
-  if (brands.length > known) await writeJson(BRAND_FILE, brands); // เขียนแบรนด์ก่อน ไม่ให้เลนส์อ้าง id ที่ยังไม่มี
-  await writeJson(FILE, rows);
+  // เขียนแบรนด์ก่อน ไม่ให้เลนส์อ้าง id ที่ยังไม่มี
+  await writeStore([...(brands.length > known ? [['brands', brands] as ['brands', Brand[]]] : []), ['lenses', rows]]);
 }
 
 /** Returns a list of problems; empty means valid. */

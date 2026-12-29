@@ -24,7 +24,15 @@ npm run dev
 ข้อมูลตั้งต้นเป็น mock ทั้งหมด ต้องแทนด้วยข้อมูลจริงจากผู้ผลิตก่อนใช้งานจริง
 
 > การบันทึกจากหน้า `/admin` เขียนไฟล์ลงดิสก์ ใช้ได้กับ `npm run dev` และ `npm start` บนเครื่อง/เซิร์ฟเวอร์ของร้าน
-> ถ้า deploy บน Vercel หรือ serverless ไฟล์จะเขียนไม่ได้ ต้องย้ายไปเก็บในฐานข้อมูล (เช่น PostgreSQL) ที่ `lib/lenses.ts`
+> บน Vercel เขียนไฟล์ไม่ได้ ต้องเชื่อมฐานข้อมูลก่อน (ด้านล่าง)
+
+### บันทึกข้อมูลบน Vercel
+
+1. Vercel → โปรเจกต์ → **Storage** → สร้าง **Upstash for Redis** แล้วเชื่อมกับโปรเจกต์นี้ (ได้ `KV_REST_API_URL` และ `KV_REST_API_TOKEN` อัตโนมัติ)
+2. **Redeploy** หนึ่งครั้ง
+3. บันทึกจาก `/admin` ได้ตามปกติ ครั้งแรกเริ่มจากข้อมูลใน `data/`
+
+หลังบันทึกครั้งแรก เว็บบน Vercel ใช้ข้อมูลในฐานข้อมูล การแก้ `data/*.json` แล้ว push จะไม่เปลี่ยนข้อมูลบนเว็บ
 
 ## PWA / ใช้งานออฟไลน์
 
@@ -51,6 +59,7 @@ npm run dev
 | `data/lenses.json` | ข้อมูลเลนส์ (`brandId` อ้างอิง `id` ใน `brands.json`) |
 | `data/brands.json` | รายชื่อแบรนด์เลนส์ (`id`, `name`) |
 | `lib/lenses.ts` | ชนิดข้อมูล `Lens`, อ่าน/เขียน/ตรวจข้อมูล |
+| `lib/store.ts` | ที่เก็บข้อมูล: ไฟล์ใน `data/` หรือ Redis บน Vercel |
 | `app/api/lenses/route.ts` | API `GET` / `PUT` ข้อมูลเลนส์ |
 | `app/admin/page.tsx`, `components/LensEditor.tsx` | หน้าจัดการข้อมูลเลนส์ |
 | `app/page.tsx`, `components/LensViewApp.tsx` | หน้านำเสนอ |
