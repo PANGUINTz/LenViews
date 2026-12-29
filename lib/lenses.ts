@@ -35,6 +35,7 @@ export interface Lens {
   stockSphPlus?: number;  // SPH บวก (สายตายาว)
   stockCylMinus?: number; // CYL ลบ
   stockCylPlus?: number;  // CYL บวก
+  stockAdd?: number;      // ADD สูงสุดที่มีสต็อก · ไม่ใส่ = ไม่มีสต็อก ADD (ชั้นเดียวไม่ตรวจ ADD)
 }
 
 export const STOCK_KEYS = ['stockSphMinus', 'stockSphPlus', 'stockCylMinus', 'stockCylPlus'] as const;
@@ -116,6 +117,7 @@ export function validateLenses(input: unknown): string[] {
     else if (!(l.price >= 0)) errs.push(`${at}: ราคาต้องไม่ติดลบ`);
     if (l.surface != null && !['asph', 'sph'].includes(l.surface)) errs.push(`${at}: ผิวเลนส์ต้องเป็น Aspheric หรือ Spherical`);
     for (const k of STOCK_KEYS) if (l[k] != null && !(l[k] >= 0 && l[k] <= 30)) errs.push(`${at}: ช่วงสต็อก ${k} ต้องเป็น 0–30`);
+    if (l.stockAdd != null && !(l.stockAdd >= 0 && l.stockAdd <= 3)) errs.push(`${at}: ADD ในช่วงสต็อกต้องเป็น 0–3`);
     for (const k of ['pros', 'cons']) if (!Array.isArray(l[k])) errs.push(`${at}: ${k} ต้องเป็นรายการ`);
   });
   return errs;

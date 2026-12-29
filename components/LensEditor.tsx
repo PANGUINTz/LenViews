@@ -128,7 +128,7 @@ export default function LensEditor({ initial, brandNames = NO_BRANDS }: { initia
 
               <h3>คุณสมบัติทางเลนส์</h3>
               <div className="adm-fields">
-                <F label="Index"><NumInput key={sel} value={cur.idx} placeholder="1.40–1.90" onChange={(v) => set('idx', v)} /></F>
+                <F label="Index"><NumInput key={sel} hundreds value={cur.idx} placeholder="1.40–1.90" onChange={(v) => set('idx', v)} /></F>
                 <F label="UV"><input value={cur.uv} onChange={(e) => set('uv', e.target.value)} /></F>
               </div>
               <p className="note" style={{ margin: '12px 0 8px' }}>แตะเลือกคุณสมบัติที่เลนส์นี้มี (ใช้คำนวณคำแนะนำ) · Aspheric กับ Spherical เลือกได้อย่างเดียว</p>
@@ -141,28 +141,33 @@ export default function LensEditor({ initial, brandNames = NO_BRANDS }: { initia
                 {cur.type === 'pal' && <Toggle on={!!cur.premium} onClick={() => set('premium', !cur.premium)}>โปรเกรสซีฟพรีเมียม (โซนพร่าน้อย)</Toggle>}
               </div>
               <h3>ช่วงเลนส์สต็อก</h3>
-              <p className="note">ใส่ตัวเลขสูงสุดที่มีสต็อกแยกฝั่งลบและบวก · 0 = ไม่มีสต็อกฝั่งนั้น (ต้องสั่งผลิต Lab) · เว้นว่าง = ใช้ค่าเริ่มต้น</p>
               <div className="adm-stock">
                 <span /><b>SPH</b><b>CYL</b>
                 {STOCK_ROWS.map(([row, sign, sphKey, cylKey]) => (
                   <Fragment key={row}>
                     <span className="adm-stock-row">{row}</span>
-                    {([[sphKey, '6.00'], [cylKey, '2.00']] as const).map(([k, def]) => (
+                    {([[sphKey, '0.00'], [cylKey, '0.00']] as const).map(([k, def]) => (
                       <div className="adm-signed" key={k}><span>{sign}</span>
-                        <NumInput key={sel} aria-label={`${k === sphKey ? 'SPH' : 'CYL'} ${row}`}
+                        <NumInput key={sel} hundreds aria-label={`${k === sphKey ? 'SPH' : 'CYL'} ${row}`}
                           value={cur[k]} placeholder={cur.type === 'sv' ? def : '0'}
                           onChange={(v) => set(k, v ?? undefined)} />
                       </div>
                     ))}
                   </Fragment>
                 ))}
+                <span /><b>ADD</b><span />
+                <span className="adm-stock-row">สูงสุด</span>
+                <div className="adm-signed"><span>+</span>
+                  <NumInput key={sel} hundreds aria-label="ADD สูงสุด" value={cur.stockAdd} placeholder={cur.type === 'sv' ? 'ไม่ใช้' : '0'}
+                    onChange={(v) => set('stockAdd', v ?? undefined)} />
+                </div>
               </div>
 
               <h3>ข้อความสำหรับนำเสนอ</h3>
               <div className="adm-fields">
                 <F label="เหมาะกับ" wide><input value={cur.use} onChange={(e) => set('use', e.target.value)} /></F>
                 <F label="ข้อดี (บรรทัดละ 1 ข้อ)"><textarea rows={4} defaultValue={cur.pros.join('\n')} key={'p' + sel} onBlur={(e) => set('pros', lines(e.target.value))} /></F>
-                <F label="ข้อจำกัด (บรรทัดละ 1 ข้อ)" hint="แสดงอย่างเป็นธรรมทุกตัว"><textarea rows={4} defaultValue={cur.cons.join('\n')} key={'c' + sel} onBlur={(e) => set('cons', lines(e.target.value))} /></F>
+                <F label="ข้อจำกัด (บรรทัดละ 1 ข้อ)"><textarea rows={4} defaultValue={cur.cons.join('\n')} key={'c' + sel} onBlur={(e) => set('cons', lines(e.target.value))} /></F>
               </div>
             </section>
           ) : (
@@ -183,20 +188,24 @@ function F({ label, hint, wide, children }: { label: string; hint?: string; wide
 }
 
 const parseNum = (t: string) => (t === '' || t === '.' ? null : Number(t));
+/** พิมพ์แบบไม่ใส่จุดทศนิยม: ตั้งแต่ 100 ขึ้นไปหาร 100 เช่น 150 = 1.50 (เหมือนช่องค่าสายตาในหน้านำเสนอ) */
+const fromHundreds = (n: number | null) => (n != null && n >= 100 ? Math.round(n) / 100 : n);
 
-/** ช่องกรอกตัวเลข: รับเฉพาะตัวเลขและทศนิยมไม่เกิน 2 ตำแหน่ง ลบจนว่างได้ (ส่งค่า null) */
-function NumInput({ value, onChange, ...rest }: {
-  value: number | null | undefined; onChange: (v: number | null) => void; placeholder?: string; 'aria-label'?: string;
+/** ช่องกรอกตัวเลข: รับเฉพาะตัวเลขและทศนิยมไม่เกิน 2 ตำแหน่ง ลบจนว่างได้ (ส่งค่า null)
+ *  hundreds = หาร 100 เมื่อพิมพ์ตั้งแต่ 100 ขึ้นไป ตัวเลขในช่องเปลี่ยนเมื่อออกจากช่อง */
+function NumInput({ value, onChange, hundreds, ...rest }: {
+  value: number | null | undefined; onChange: (v: number | null) => void; hundreds?: boolean; placeholder?: string; 'aria-label'?: string;
 }) {
+  const read = (t: string) => (hundreds ? fromHundreds(parseNum(t)) : parseNum(t));
   // เก็บข้อความที่พิมพ์ไว้ ไม่ให้ค่าระหว่างพิมพ์ เช่น "1." ถูกแปลงกลับเป็น "1"
   const [text, setText] = useState(value == null ? '' : String(value));
-  const shown = parseNum(text) === (value ?? null) ? text : value == null ? '' : String(value);
+  const shown = read(text) === (value ?? null) ? text : value == null ? '' : String(value);
   return (
     <input {...rest} type="text" inputMode="decimal" autoComplete="off" value={shown}
       onChange={(e) => {
         const t = e.target.value.trim().replace(/,(?=\d{3}(\D|$))/g, ''); // วาง "3,100" ได้
         if (!/^\d*(\.\d{0,2})?$/.test(t)) return;
-        setText(t); onChange(parseNum(t));
+        setText(t); onChange(read(t));
       }}
       onBlur={() => setText(value == null ? '' : String(value))} />
   );
