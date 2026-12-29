@@ -17,7 +17,6 @@ export const markup = `
 
 <section id="needs">
   <h1>ลูกค้าต้องการแบบไหน</h1>
-  <p class="lead">แตะเลือกคำตอบ ระบบเลือกค่าที่พบบ่อยไว้ให้แล้ว เปลี่ยนเฉพาะข้อที่ไม่ตรง ผลแนะนำด้านขวาจะอัปเดตทันที</p>
   <div class="ask">
     <div class="ask-main">
       <div class="card" id="lifeForm"></div>

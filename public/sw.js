@@ -1,13 +1,14 @@
 /* LensView service worker — offline support.
  * - Pages (/, /admin): network-first, fall back to the last cached copy when offline.
  * - /_next/static, fonts, icons: cache-first (file names are content-hashed).
+ * - /vision (รูปในหน้าต่างภาพตัวอย่าง): network-first with cached fallback.
  * - /api/lenses GET: network-first with cached fallback. PUT is never cached.
  * Bump VERSION to force every tablet to drop old caches.
  */
 const VERSION = 'v1';
 const PAGES = `lensview-pages-${VERSION}`;
 const ASSETS = `lensview-assets-${VERSION}`;
-const PRECACHE = ['/', '/admin', '/api/lenses', '/manifest.webmanifest', '/icons/icon-192.png', '/icons/icon-512.png'];
+const PRECACHE = ['/', '/admin', '/api/lenses', '/manifest.webmanifest', '/icons/icon-192.png', '/icons/icon-512.png', '/vision/photo-blue-cut.jpg'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil((async () => {
@@ -65,7 +66,7 @@ self.addEventListener('fetch', (event) => {
   if (url.origin !== self.location.origin) return;
   if (url.pathname.startsWith('/_next/static/') || url.pathname.startsWith('/icons/') || /\.(woff2?|png|svg|ico)$/.test(url.pathname)) {
     event.respondWith(cacheFirst(req));
-  } else if (req.mode === 'navigate' || url.pathname.startsWith('/api/lenses') || url.pathname === '/manifest.webmanifest') {
+  } else if (req.mode === 'navigate' || url.pathname.startsWith('/api/lenses') || url.pathname.startsWith('/vision/') || url.pathname === '/manifest.webmanifest') {
     event.respondWith(networkFirst(req, PAGES));
   }
 });
