@@ -72,6 +72,7 @@ section>h1{margin-bottom:var(--s2)}
 .grid{display:grid;gap:var(--s4)}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:var(--s5);box-shadow:var(--sh)}
 .by{color:var(--mute);font-size:var(--t-s)}
+.len-name{font-size:var(--t-xl); font-weight:700;}
 
 /* ---------- Buttons ---------- */
 .btn{text-decoration:none;color:var(--ink);display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:12px 24px;border-radius:14px;border:1.5px solid var(--line-strong);background:var(--surface);font-weight:700;font-size:var(--t-s);transition:transform .15s var(--ease),background .2s,border-color .2s}
