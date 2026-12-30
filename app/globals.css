@@ -154,15 +154,15 @@ details[open] summary::before{transform:rotate(45deg)}
 /* comparison */
 .cmp-wrap{margin-top:var(--s7);padding-top:var(--s6);border-top:1px solid var(--line)}
 .cmp-head{display:flex;align-items:baseline;gap:var(--s3);flex-wrap:wrap;margin-bottom:var(--s4)}
-.cmp-pick{display:grid;grid-template-columns:200px repeat(3,minmax(0,1fr));gap:var(--s3);margin-bottom:var(--s3)}
+.cmp-pick{display:grid;grid-template-columns:200px repeat(var(--cols,3),minmax(0,1fr));gap:var(--s3);margin-bottom:var(--s3)}
 .cmp-pick .fld:first-child{grid-column:2}
-.cmp{display:grid;grid-template-columns:200px repeat(3,minmax(0,1fr));border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;background:var(--surface)}
+.cmp{display:grid;grid-template-columns:200px repeat(var(--cols,3),minmax(0,1fr));border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;background:var(--surface)}
 .cmp>div{padding:14px 18px;border-bottom:1px solid var(--line);font-size:var(--t-s)}
-.cmp>div:nth-child(8n+5),.cmp>div:nth-child(8n+6),.cmp>div:nth-child(8n+7),.cmp>div:nth-child(8n+8){background:var(--bg)}
+.cmp>.zebra{background:var(--bg)}
 .cmp .h{font-weight:800;font-size:var(--t-m);background:var(--sunk)!important}
 .cmp .k{color:var(--mute);font-weight:600}
 .dots{display:inline-flex;gap:5px;vertical-align:middle;margin-left:4px}.dots i{width:14px;height:14px;border-radius:50%;background:var(--line)}.dots i.f{background:var(--pri)}
-@media(max-width:760px){.cmp,.cmp-pick{grid-template-columns:repeat(3,minmax(0,1fr))}.cmp-pick .fld:first-child{grid-column:auto}.cmp .k{grid-column:1/-1;padding:10px 16px 2px;border-bottom:0;background:none!important}}
+@media(max-width:760px){.cmp,.cmp-pick{grid-template-columns:repeat(var(--cols,3),minmax(0,1fr))}.cmp-pick .fld:first-child{grid-column:auto}.cmp .k{grid-column:1/-1;padding:10px 16px 2px;border-bottom:0;background:none!important}}
 .fld{display:flex;flex-direction:column;gap:4px;font-size:var(--t-xs);font-weight:600;color:var(--mute)}
 select{width:100%;min-height:48px;border-radius:12px;border:1.5px solid var(--line-strong);background:var(--surface);padding:8px 12px;font-size:var(--t-s);color:var(--ink)}
 

@@ -18,14 +18,12 @@
     "pros": [
       "เป็นเลนส์ใสเป็นธรรมชาติไม่มีเงาสะท้อนป้องกันแสงหน้าจอคอมพิวเตอร์และโทรศัพท์มือถือ 90%  และปรับเป็นแว่นกันแดดปรับตามค่า UV ที่เพิ่มขึ้น"
     ],
-    "cons": [
-      "ต้องชินกับแว่น"
-    ],
+    "cons": [],
     "use": "ลูกค้าใช้งานหน้าจอเยอะ และออกข้างนอกบ่อย",
     "stockSphMinus": 6,
     "stockSphPlus": 6,
-    "stockCylMinus": 2,
-    "stockCylPlus": 2,
+    "stockCylMinus": 0,
+    "stockCylPlus": 0,
     "surface": "sph"
   },
   {
@@ -48,7 +46,7 @@
       "เป็นเลนส์ใสเป็นธรรมชาติไม่มีเงาสะท้อนป้องกันแสงหน้าจอคอมพิวเตอร์และโทรศัพท์มือถือ 40-60%"
     ],
     "cons": [],
-    "use": "ลูกค้าใช้งานหน้าจอเยอะ ",
+    "use": "ลูกค้าใช้งานหน้าจอ โทรศัพท์ไม่เกิน 2 ชั่วโมง ",
     "stockSphMinus": 6,
     "stockSphPlus": 6,
     "stockCylMinus": 0,
@@ -75,9 +73,9 @@
       "เป็นเลนส์ใสเป็นธรรมชาติไม่มีเงาสะท้อนป้องกันแสงหน้าจอคอมพิวเตอร์และโทรศัพท์มือถือ 40-60%"
     ],
     "cons": [],
-    "use": "ลูกค้าใช้งานหน้าจอเยอะ ",
-    "stockCylMinus": 4,
-    "stockCylPlus": 4,
+    "use": "ลูกค้าใช้งานหน้าจอ โทรศัพท์ไม่เกิน 2 ชั่วโมง ",
+    "stockCylMinus": 2,
+    "stockCylPlus": 2,
     "surface": "sph",
     "stockSphMinus": 6,
     "stockSphPlus": 6
@@ -200,7 +198,7 @@
     "photo": false,
     "emi": false,
     "driving": false,
-    "price": 2500,
+    "price": 3000,
     "war": "1 ปี",
     "pros": [
       "เป็นเลนส์ใสเป็นธรรมชาติไม่มีเงาสะท้อนป้องกันแสงหน้าจอคอมพิวเตอร์และโทรศัพท์มือถือ 90%"
@@ -212,7 +210,7 @@
     "stockSphPlus": 6
   },
   {
-    "id": "lens-10",
+    "id": "lens-9",
     "name": "Blue Auto เอียง  Asp",
     "brandId": "rx-mall",
     "cat": "ชั้นเดียว (Single Vision)",
@@ -239,7 +237,7 @@
     "stockCylPlus": 2
   },
   {
-    "id": "lens-11",
+    "id": "lens-10",
     "name": "CR 39",
     "brandId": "rx-mall",
     "cat": "ชั้นเดียว (Single Vision)",
@@ -263,7 +261,7 @@
     "stockSphPlus": 3
   },
   {
-    "id": "lens-12",
+    "id": "lens-11",
     "name": "CR 39   ",
     "brandId": "rx-mall",
     "cat": "ชั้นเดียว (Single Vision)",
@@ -283,11 +281,11 @@
     ],
     "cons": [],
     "use": "",
-    "stockSphMinus": 3.25,
-    "stockSphPlus": 3.25
+    "stockSphMinus": 6,
+    "stockSphPlus": 6
   },
   {
-    "id": "lens-13",
+    "id": "lens-12",
     "name": "CR 39 เอียง",
     "brandId": "rx-mall",
     "cat": "ชั้นเดียว (Single Vision)",
@@ -313,7 +311,7 @@
     "stockCylPlus": 2
   },
   {
-    "id": "lens-14",
+    "id": "lens-13",
     "name": "EMI   ",
     "brandId": "rx-mall",
     "cat": "ชั้นเดียว (Single Vision)",
@@ -332,11 +330,11 @@
       "เป็นเลนส์ใสเป็นธรรมชาติไม่มีเงาสะท้อนป้องกันแสงหน้าจอคอมพิวเตอร์และโทรศัพท์มือถือ 40-60%"
     ],
     "cons": [],
-    "use": "ลูกค้าใช้งานหน้าจอเยอะ",
+    "use": "ลูกค้าใช้งานหน้าจอ โทรศัพท์ไม่เกิน 2 ชั่วโมง ",
     "surface": "sph"
   },
   {
-    "id": "lens-15",
+    "id": "lens-14",
     "name": "EMI",
     "brandId": "rx-mall",
     "cat": "ชั้นเดียว (Single Vision)",
@@ -355,13 +353,13 @@
       "เป็นเลนส์ใสเป็นธรรมชาติไม่มีเงาสะท้อนป้องกันแสงหน้าจอคอมพิวเตอร์และโทรศัพท์มือถือ 40-60%"
     ],
     "cons": [],
-    "use": "ลูกค้าใช้งานหน้าจอเยอะ",
+    "use": "ลูกค้าใช้งานหน้าจอโทรศัพท์ไม่เกิน 2 ชั่วโมง   เหมาะกับลูกค้าที่สายตาเยอะๆ",
     "surface": "sph",
     "stockSphMinus": 6,
     "stockSphPlus": 6
   },
   {
-    "id": "lens-16",
+    "id": "lens-15",
     "name": "EMI ",
     "brandId": "rx-mall",
     "cat": "ชั้นเดียว (Single Vision)",
@@ -380,13 +378,13 @@
       "เป็นเลนส์ใสเป็นธรรมชาติไม่มีเงาสะท้อนป้องกันแสงหน้าจอคอมพิวเตอร์และโทรศัพท์มือถือ 40-60%"
     ],
     "cons": [],
-    "use": "ลูกค้าใช้งานหน้าจอเยอะ",
+    "use": "ลูกค้าใช้งานหน้าจอ โทรศัพท์ไม่เกิน 2 ชั่วโมง    เหมาะกับลูกค้าที่สายตาเยอะๆ",
     "surface": "sph",
     "stockSphMinus": 6,
     "stockSphPlus": 6
   },
   {
-    "id": "lens-17",
+    "id": "lens-16",
     "name": "EMI  เอียง",
     "brandId": "rx-mall",
     "cat": "ชั้นเดียว (Single Vision)",
@@ -405,7 +403,7 @@
       "เป็นเลนส์ใสเป็นธรรมชาติไม่มีเงาสะท้อนป้องกันแสงหน้าจอคอมพิวเตอร์และโทรศัพท์มือถือ 40-60%"
     ],
     "cons": [],
-    "use": "ลูกค้าใช้งานหน้าจอเยอะ",
+    "use": "ลูกค้าใช้งานหน้าจอ โทรศัพท์ไม่เกิน 2 ชั่วโมง     เหมาะกับลูกค้าที่สายตาเยอะๆ",
     "surface": "sph",
     "stockSphMinus": 6,
     "stockCylMinus": 2,
@@ -413,7 +411,7 @@
     "stockCylPlus": 2
   },
   {
-    "id": "lens-18",
+    "id": "lens-17",
     "name": "EMI  เอียง",
     "brandId": "rx-mall",
     "cat": "ชั้นเดียว (Single Vision)",
@@ -432,11 +430,223 @@
       "เป็นเลนส์ใสเป็นธรรมชาติไม่มีเงาสะท้อนป้องกันแสงหน้าจอคอมพิวเตอร์และโทรศัพท์มือถือ 40-60%"
     ],
     "cons": [],
-    "use": "ลูกค้าใช้งานหน้าจอเยอะ",
+    "use": "ลูกค้าใช้งานหน้าจอเยอะ   เหมาะกับลูกค้าที่สายตาเยอะๆ",
     "surface": "sph",
     "stockSphMinus": 6,
     "stockSphPlus": 6,
     "stockCylMinus": 2,
     "stockCylPlus": 2
+  },
+  {
+    "id": "lens-18",
+    "name": "EMI   Asp",
+    "brandId": "rx-mall",
+    "cat": "ชั้นเดียว (Single Vision)",
+    "type": "sv",
+    "premium": false,
+    "design": "",
+    "idx": 1.61,
+    "uv": "UV400",
+    "blue": false,
+    "photo": false,
+    "emi": true,
+    "driving": false,
+    "price": 3000,
+    "war": "1 ปี",
+    "pros": [
+      "เป็นเลนส์ใสเป็นธรรมชาติไม่มีเงาสะท้อนป้องกันแสงหน้าจอคอมพิวเตอร์และโทรศัพท์มือถือ 40-60%",
+      "การมองลานตาจะกว้างขึ้น หน้าเลนส์จะเรียบแบน"
+    ],
+    "cons": [],
+    "use": "ลูกค้าใช้งานหน้าจอ โทรศัพท์ไม่เกิน 2 ชั่วโมง      เหมาะกับลูกค้าที่สายตาเยอะๆ",
+    "surface": "asph",
+    "stockSphMinus": 6,
+    "stockSphPlus": 6
+  },
+  {
+    "id": "lens-19",
+    "name": "EMI   Asp",
+    "brandId": "rx-mall",
+    "cat": "ชั้นเดียว (Single Vision)",
+    "type": "sv",
+    "premium": false,
+    "design": "",
+    "idx": 1.67,
+    "uv": "UV400",
+    "blue": false,
+    "photo": false,
+    "emi": true,
+    "driving": false,
+    "price": 5000,
+    "war": "1 ปี",
+    "pros": [
+      "เป็นเลนส์ใสเป็นธรรมชาติไม่มีเงาสะท้อนป้องกันแสงหน้าจอคอมพิวเตอร์และโทรศัพท์มือถือ 40-60%",
+      "การมองลานตาจะกว้างขึ้น หน้าเลนส์จะเรียบแบน"
+    ],
+    "cons": [],
+    "use": "ลูกค้าใช้งานหน้าจอโทรศัพท์ไม่เกิน 2 ชั่วโมง      เหมาะกับลูกค้าที่สายตาเยอะๆ",
+    "surface": "asph",
+    "stockSphMinus": 6,
+    "stockSphPlus": 6
+  },
+  {
+    "id": "lens-20",
+    "name": "EMI   Asp",
+    "brandId": null,
+    "cat": "ชั้นเดียว (Single Vision)",
+    "type": "sv",
+    "premium": false,
+    "design": "",
+    "idx": 1.74,
+    "uv": "UV400",
+    "blue": false,
+    "photo": false,
+    "emi": true,
+    "driving": false,
+    "price": 7000,
+    "war": "1 ปี",
+    "pros": [
+      "เป็นเลนส์ใสเป็นธรรมชาติไม่มีเงาสะท้อนป้องกันแสงหน้าจอคอมพิวเตอร์และโทรศัพท์มือถือ 40-60%",
+      "การมองลานตาจะกว้างขึ้น หน้าเลนส์จะเรียบแบน"
+    ],
+    "cons": [],
+    "use": "ลูกค้าใช้งานหน้าจอโทรศัพท์ไม่เกิน 2 ชั่วโมง      เหมาะกับลูกค้าที่สายตาเยอะๆ",
+    "stockSphPlus": 6,
+    "stockSphMinus": 6,
+    "surface": "asph"
+  },
+  {
+    "id": "lens-21",
+    "name": "EMI  เอียง Asp",
+    "brandId": "rx-mall",
+    "cat": "ชั้นเดียว (Single Vision)",
+    "type": "sv",
+    "premium": false,
+    "design": "",
+    "idx": 1.61,
+    "uv": "UV400",
+    "blue": false,
+    "photo": false,
+    "emi": true,
+    "driving": false,
+    "price": 3500,
+    "war": "1 ปี",
+    "pros": [
+      "เป็นเลนส์ใสเป็นธรรมชาติไม่มีเงาสะท้อนป้องกันแสงหน้าจอคอมพิวเตอร์และโทรศัพท์มือถือ 40-60%",
+      "การมองลานตาจะกว้างขึ้น หน้าเลนส์จะเรียบแบน"
+    ],
+    "cons": [],
+    "use": "ลูกค้าใช้งานหน้าจอโทรศัพท์ไม่เกิน 2 ชั่วโมง      เหมาะกับลูกค้าที่สายตาเยอะๆ",
+    "surface": "asph",
+    "stockSphMinus": 6,
+    "stockCylMinus": 2,
+    "stockCylPlus": 2,
+    "stockSphPlus": 6
+  },
+  {
+    "id": "lens-22",
+    "name": "EMI   เอียง Asp",
+    "brandId": "rx-mall",
+    "cat": "ชั้นเดียว (Single Vision)",
+    "type": "sv",
+    "premium": false,
+    "design": "",
+    "idx": 1.67,
+    "uv": "UV400",
+    "blue": false,
+    "photo": false,
+    "emi": true,
+    "driving": false,
+    "price": 6000,
+    "war": "1 ปี",
+    "pros": [
+      "เป็นเลนส์ใสเป็นธรรมชาติไม่มีเงาสะท้อนป้องกันแสงหน้าจอคอมพิวเตอร์และโทรศัพท์มือถือ 40-60%",
+      "การมองลานตาจะกว้างขึ้น หน้าเลนส์จะเรียบแบน"
+    ],
+    "cons": [],
+    "use": "ลูกค้าใช้งานหน้าจอโทรศัพท์ไม่เกิน 2 ชั่วโมง      เหมาะกับลูกค้าที่สายตาเยอะๆ",
+    "surface": "asph",
+    "stockSphMinus": 6,
+    "stockSphPlus": 6,
+    "stockCylPlus": 2,
+    "stockCylMinus": 2
+  },
+  {
+    "id": "lens-23",
+    "name": "EMI  เอียง Asp",
+    "brandId": "rx-mall",
+    "cat": "ชั้นเดียว (Single Vision)",
+    "type": "sv",
+    "premium": false,
+    "design": "",
+    "idx": 1.74,
+    "uv": "UV400",
+    "blue": false,
+    "photo": false,
+    "emi": true,
+    "driving": false,
+    "price": 8000,
+    "war": "1 ปี",
+    "pros": [
+      "เป็นเลนส์ใสเป็นธรรมชาติไม่มีเงาสะท้อนป้องกันแสงหน้าจอคอมพิวเตอร์และโทรศัพท์มือถือ 40-60%",
+      "การมองลานตาจะกว้างขึ้น หน้าเลนส์จะเรียบแบน"
+    ],
+    "cons": [],
+    "use": "ลูกค้าใช้งานหน้าจอโทรศัพท์ไม่เกิน 2 ชั่วโมง      เหมาะกับลูกค้าที่สายตาเยอะๆ",
+    "surface": "asph",
+    "stockSphMinus": 6,
+    "stockCylMinus": 2,
+    "stockSphPlus": 6,
+    "stockCylPlus": 2
+  },
+  {
+    "id": "lens-24",
+    "name": "Blue",
+    "brandId": "rx-mall",
+    "cat": "ชั้นเดียว (Single Vision)",
+    "type": "sv",
+    "premium": false,
+    "design": "",
+    "idx": 1.61,
+    "uv": "UV400",
+    "blue": true,
+    "photo": false,
+    "emi": false,
+    "driving": false,
+    "price": 2500,
+    "war": "1 ปี",
+    "pros": [
+      "เป็นเลนส์ใสเป็นธรรมชาติไม่มีเงาสะท้อนป้องกันแสงหน้าจอคอมพิวเตอร์และโทรศัพท์มือถือ 90%"
+    ],
+    "cons": [],
+    "use": "ลูกค้าใช้งานหน้าจอเยอะ ตั้งแต่ 2 ชั่วโมงขึ้นไป",
+    "stockSphMinus": 6,
+    "stockSphPlus": 6,
+    "surface": "sph"
+  },
+  {
+    "id": "lens-25",
+    "name": "Blue",
+    "brandId": "rx-mall",
+    "cat": "ชั้นเดียว (Single Vision)",
+    "type": "sv",
+    "premium": false,
+    "design": "",
+    "idx": 1.67,
+    "uv": "UV400",
+    "blue": true,
+    "photo": false,
+    "emi": false,
+    "driving": false,
+    "price": 4500,
+    "war": "1 ปี",
+    "pros": [
+      "เป็นเลนส์ใสเป็นธรรมชาติไม่มีเงาสะท้อนป้องกันแสงหน้าจอคอมพิวเตอร์และโทรศัพท์มือถือ 90%"
+    ],
+    "cons": [],
+    "use": "ลูกค้าใช้งานหน้าจอเยอะ ตั้งแต่ 2 ชั่วโมงขึ้นไป",
+    "surface": "sph",
+    "stockSphMinus": 6,
+    "stockSphPlus": 6
   }
 ]

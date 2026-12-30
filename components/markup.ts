@@ -29,7 +29,7 @@ export const markup = `
 </section>
 
 <section id="rec">
-  <h1>3 ตัวเลือกที่เหมาะกับลูกค้า</h1>
+  <h1 id="recTitle">ตัวเลือกที่เหมาะกับลูกค้า</h1>
   <p class="lead" id="recSum"></p>
   <div class="opts" id="recCards"></div>
   <p class="note fine">คะแนนช่วยตัดสินใจ ไม่ใช่การวินิจฉัยหรือการตรวจสายตา · ราคาไม่ได้เพิ่มคะแนน</p>
