@@ -1,5 +1,5 @@
 'use client';
-import { Fragment, useMemo, useState } from 'react';
+import { Fragment, useEffect, useMemo, useRef, useState } from 'react';
 import type { Lens, LensType } from '@/lib/lenses';
 
 const TYPES: [LensType, string][] = [['sv', 'ชั้นเดียว (Single Vision)'], ['off', 'Office / Degressive'], ['pal', 'โปรเกรสซีฟ (Progressive)'], ['bi', 'สองชั้น (Bifocal)']];
@@ -26,6 +26,16 @@ const NO_BRANDS: string[] = [];
 export default function LensEditor({ initial, brandNames = NO_BRANDS }: { initial: Lens[]; brandNames?: string[] }) {
   const [list, setList] = useState<Draft[]>(initial);
   const [sel, setSel] = useState(0);
+  const itemsRef = useRef<HTMLDivElement>(null);
+  // เลื่อนรายการฝั่งซ้ายให้เห็นตัวที่เลือก เช่น หลังเพิ่มหรือทำสำเนา (เลื่อนเฉพาะในกรอบ ไม่ขยับทั้งหน้า)
+  useEffect(() => {
+    const box = itemsRef.current;
+    const item = box?.children[sel] as HTMLElement | undefined;
+    if (!box || !item) return;
+    const top = item.offsetTop, bottom = top + item.offsetHeight;
+    if (top < box.scrollTop) box.scrollTop = top;
+    else if (bottom > box.scrollTop + box.clientHeight) box.scrollTop = bottom - box.clientHeight;
+  }, [sel]);
   const [saved, setSaved] = useState(JSON.stringify(initial));
   const [errors, setErrors] = useState<string[]>([]);
   const [status, setStatus] = useState('');
@@ -90,12 +100,14 @@ export default function LensEditor({ initial, brandNames = NO_BRANDS }: { initia
               <b>เลนส์ทั้งหมด ({list.length})</b>
               <button className="btn" onClick={add}>+ เพิ่ม</button>
             </div>
+            <div className="adm-items" ref={itemsRef}>
             {list.map((l, i) => (
               <button key={i} className={'adm-item' + (i === sel ? ' on' : '')} onClick={() => setSel(i)}>
                 <span><b>{l.name || '(ไม่มีชื่อ)'}</b><small>{TYPES.find((t) => t[0] === l.type)?.[1]} · {l.idx?.toFixed(2) ?? '—'}</small></span>
                 <span className="adm-price">{fmt(l.price)}</span>
               </button>
             ))}
+            </div>
           </aside>
 
           {cur ? (
